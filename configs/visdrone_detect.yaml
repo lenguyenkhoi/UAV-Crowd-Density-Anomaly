@@ -1,0 +1,49 @@
+# Config training YOLO (ultralytics) trên VisDrone-DET.
+# Tất cả đường dẫn và hyperparameter phải nằm ở đây — không hardcode trong code.
+
+# --- Data ---
+# Đường dẫn tới thư mục dataset đã convert sang format YOLO
+# (xem scripts/convert_visdrone_to_yolo.py). Cấu trúc mong đợi:
+#   <data_root>/images/{train,val,test}/*.jpg
+#   <data_root>/labels/{train,val,test}/*.txt
+data_root: data/processed/visdrone_yolo
+train: images/train
+val: images/val
+test: images/test
+
+# 10 class chính thức của VisDrone-DET, đúng thứ tự index 0-9
+names:
+  0: pedestrian
+  1: people
+  2: bicycle
+  3: car
+  4: van
+  5: truck
+  6: tricycle
+  7: awning-tricycle
+  8: bus
+  9: motor
+nc: 10
+
+# --- Model ---
+# Pretrained checkpoint khởi điểm (transfer learning, không train from scratch)
+model: yolo11n.pt
+
+# --- Training ---
+# imgsz=1280: khuyến nghị chính thức từ Ultralytics cho VisDrone do object nhỏ/dày đặc
+imgsz: 1280
+batch: 8
+epochs: 100
+lr0: 0.01
+patience: 20
+optimizer: auto
+workers: 4
+seed: 0
+
+# --- Device ---
+# "auto" -> code tự detect CUDA, fallback về CPU nếu không có GPU
+device: auto
+
+# --- Output ---
+project: experiments/detection
+run_name: visdrone_yolo11n

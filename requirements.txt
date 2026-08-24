@@ -1,0 +1,25 @@
+# Deep learning
+torch>=2.0
+torchvision>=0.15
+
+# Object detection (YOLO for VisDrone)
+ultralytics>=8.0
+
+# Image / array processing
+opencv-python>=4.8
+numpy>=1.24
+scipy>=1.10          # Gaussian kernel cho density map generation
+
+# Data handling / config
+pandas>=2.0
+pyyaml>=6.0
+
+# Viz
+matplotlib>=3.7
+
+# Utilities
+tqdm>=4.65
+requests>=2.31
+
+# Testing
+pytest>=7.4

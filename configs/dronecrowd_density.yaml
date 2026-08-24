@@ -1,0 +1,44 @@
+# Config training model crowd density estimation (CSRNet) trên DroneCrowd.
+# Tất cả đường dẫn và hyperparameter phải nằm ở đây — không hardcode trong code.
+
+# --- Data ---
+# Đường dẫn tới thư mục dataset đã sinh density map
+# (xem scripts/generate_density_maps.py). Cấu trúc mong đợi:
+#   <data_root>/{train,val,test}/images/*.jpg
+#   <data_root>/{train,val,test}/density_maps/*.npy
+data_root: data/processed/dronecrowd_density
+train_split: train
+val_split: val
+test_split: test
+
+# --- Ground-truth density map generation ---
+# Sigma cho Gaussian kernel dùng để "trải" mỗi điểm đầu người thành một density blob
+# (xem scripts/generate_density_maps.py). Giá trị điển hình trong literature: 4-15px
+# tuỳ mật độ đám đông và độ phân giải ảnh.
+sigma: 8
+
+# Ảnh gốc DroneCrowd là 1920x1080 -> quá lớn để đưa nguyên vào GPU khi train,
+# nên train trên patch/crop nhỏ cắt ngẫu nhiên từ ảnh gốc.
+crop_size: 256
+
+# --- Model ---
+# CSRNet: VGG16 frontend (pretrained ImageNet) + dilated conv backend
+backbone: vgg16
+pretrained_backbone: true
+
+# --- Training ---
+batch: 8
+epochs: 100
+lr: 1e-5
+weight_decay: 5e-4
+optimizer: adam
+seed: 0
+
+# --- Device ---
+# "auto" -> code tự detect CUDA, fallback về CPU nếu không có GPU
+device: auto
+
+# --- Output ---
+project: experiments/density
+run_name: dronecrowd_csrnet
+checkpoint_every: 5
