@@ -1,0 +1,59 @@
+# Config training YOLO (ultralytics) tren VisDrone-DET - phien ban chay tren Kaggle Notebook
+# (may local khong co GPU). Khac voi configs/visdrone_detect.yaml (ban local) o duong dan:
+# Kaggle mount moi Dataset duoc attach vao READ-ONLY tai /kaggle/input/<ten-dataset>/, va chi
+# /kaggle/working/ moi ghi duoc (dung lam noi luu checkpoint).
+#
+# TRUOC KHI CHAY TREN KAGGLE (lam 1 lan):
+#   1. Local: nen thu muc code (vd toan bo repo, hoac it nhat configs/ + src/ +
+#      requirements.txt) thanh 1 file .zip, upload len Kaggle lam 1 Dataset moi.
+#   2. Local: nen data/processed/visdrone_yolo (da convert that, xem
+#      scripts/convert_visdrone_to_yolo.py) thanh 1 file .zip, upload len Kaggle lam 1
+#      Dataset rieng (vd dat ten "visdrone-yolo").
+#   3. Trong Kaggle Notebook: bam "+ Add Input", attach ca 2 Dataset tren.
+#   4. Settings (panel phai) > Accelerator > chon GPU (T4 x2 hoac P100).
+#   5. Sua lai duong dan <TEN-DATASET-KAGGLE-CUA-BAN> ben duoi cho khop slug that Kaggle
+#      sinh ra - xem chinh xac trong panel "Input" ben phai Kaggle Notebook sau khi attach.
+
+# --- Data ---
+data_root: /kaggle/input/<TEN-DATASET-KAGGLE-CUA-BAN>/visdrone_yolo
+train: images/train
+val: images/val
+test: images/test
+
+# 10 class chính thức của VisDrone-DET, đúng thứ tự index 0-9
+names:
+  0: pedestrian
+  1: people
+  2: bicycle
+  3: car
+  4: van
+  5: truck
+  6: tricycle
+  7: awning-tricycle
+  8: bus
+  9: motor
+nc: 10
+
+# --- Model ---
+model: yolo11n.pt
+
+# --- Training ---
+imgsz: 1280
+batch: 16          # Kaggle GPU chiu duoc batch lon hon may CPU local (batch: 8)
+epochs: 100
+lr0: 0.01
+patience: 20
+optimizer: auto
+workers: 2          # Kaggle notebook CPU it core hon may local, giam workers tranh nghen I/O
+seed: 0
+
+# --- Device ---
+# "auto" -> code tu detect CUDA. Nho bat GPU o Settings > Accelerator TRUOC khi chay,
+# neu khong se tu fallback ve CPU (rat cham voi imgsz=1280).
+device: auto
+
+# --- Output ---
+# /kaggle/working/ la noi DUY NHAT ghi duoc tren Kaggle - checkpoint se nam o day.
+# Nho "Save Version" (Commit) truoc khi tat notebook de khong mat checkpoint da train.
+project: /kaggle/working/experiments/detection
+run_name: visdrone_yolo11n

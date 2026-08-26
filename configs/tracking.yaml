@@ -1,0 +1,23 @@
+# Config chay multi-object tracking (ByteTrack / BoT-SORT, tich hop san trong ultralytics,
+# khong can cai them) tren video, dung model detection da train o buoc 1.
+
+# --- Model ---
+# Duong dan checkpoint detection da train (xem src/detection/train.py).
+# Mac dinh tro toi pretrained goc de co the chay thu ngay khi chua train xong model rieng.
+weights: yolo11n.pt
+
+# --- Tracker ---
+# 'bytetrack.yaml' hoac 'botsort.yaml' - ca hai deu co san trong ultralytics.
+tracker: bytetrack.yaml
+confidence_threshold: 0.25
+iou_threshold: 0.5
+persist: true
+
+# --- Input / Output ---
+video_input: data/sample_videos/smoke_test_video.mp4
+video_output: data/inference_output/tracked_video.mp4
+trajectory_output: data/inference_output/trajectories.csv
+
+# --- Device ---
+# "auto" -> code tu detect CUDA, fallback ve CPU neu khong co GPU
+device: auto

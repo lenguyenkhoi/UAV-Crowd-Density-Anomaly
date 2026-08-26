@@ -1,0 +1,49 @@
+# Config training model crowd density estimation (CSRNet) tren DroneCrowd - phien ban chay
+# tren Kaggle Notebook (may local khong co GPU). Khac voi configs/dronecrowd_density.yaml
+# (ban local) o duong dan: Kaggle mount Dataset duoc attach vao READ-ONLY tai
+# /kaggle/input/<ten-dataset>/, va chi /kaggle/working/ moi ghi duoc.
+#
+# TRUOC KHI CHAY TREN KAGGLE (lam 1 lan):
+#   1. Local: nen thu muc code (repo, hoac it nhat configs/ + src/ + requirements.txt)
+#      thanh 1 file .zip, upload len Kaggle lam 1 Dataset (co the dung chung voi Dataset
+#      code cua configs/visdrone_detect_kaggle.yaml).
+#   2. Local: nen data/processed/dronecrowd_density (da sinh density map that, xem
+#      scripts/generate_density_maps.py) thanh 1 file .zip, upload len Kaggle lam 1
+#      Dataset rieng (vd dat ten "dronecrowd-density").
+#   3. Trong Kaggle Notebook: bam "+ Add Input", attach ca 2 Dataset tren.
+#   4. Settings (panel phai) > Accelerator > chon GPU (T4 x2 hoac P100).
+#   5. Sua lai duong dan <TEN-DATASET-KAGGLE-CUA-BAN> ben duoi cho khop slug that Kaggle
+#      sinh ra - xem chinh xac trong panel "Input" ben phai Kaggle Notebook sau khi attach.
+
+# --- Data ---
+data_root: /kaggle/input/<TEN-DATASET-KAGGLE-CUA-BAN>/dronecrowd_density
+train_split: train
+val_split: val
+test_split: test
+
+# --- Ground-truth density map generation (chi de tham khao - map da sinh san tu local) ---
+sigma: 8
+crop_size: 256
+
+# --- Model ---
+backbone: vgg16
+pretrained_backbone: true
+
+# --- Training ---
+batch: 16          # Kaggle GPU chiu duoc batch lon hon may CPU local (batch: 8)
+epochs: 100
+lr: 1e-5
+weight_decay: 5e-4
+optimizer: adam
+seed: 0
+
+# --- Device ---
+# "auto" -> code tu detect CUDA. Nho bat GPU o Settings > Accelerator TRUOC khi chay.
+device: auto
+
+# --- Output ---
+# /kaggle/working/ la noi DUY NHAT ghi duoc tren Kaggle - checkpoint se nam o day.
+# Nho "Save Version" (Commit) truoc khi tat notebook de khong mat checkpoint da train.
+project: /kaggle/working/experiments/density
+run_name: dronecrowd_csrnet
+checkpoint_every: 5

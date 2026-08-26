@@ -1,0 +1,26 @@
+# Nguong cho anomaly heuristics (rule-based don gian, KHONG phai model da train/validate).
+#
+# CAC GIA TRI DUOI DAY LA PLACEHOLDER BAN DAU, PHAI DUOC CALIBRATE LAI BANG DU LIEU/VIDEO
+# THAT TRUOC KHI DUNG CHO BAT KY KET LUAN NAO - khong dung lam claim accuracy. Ly do phai
+# dung heuristic thay vi model da train: hien khong co dataset public du lon/chuan hoa cho
+# bai toan "phat hien bat thuong dam dong tu goc nhin drone" nhu VisDrone/DroneCrowd cho
+# detection/density.
+
+# Ty le tang mat do (estimated_count) trong 1 window_seconds duoc coi la "spike" bat thuong.
+# Vd. 1.5 nghia la mat do tang >= 50% so voi dau cua so truot.
+density_spike_ratio: 1.5
+
+# Toc do di chuyen trung binh (pixel/giay, tinh tu trajectory tracking) vuot nguong nay
+# duoc coi la "phan tan bat thuong" (dispersal). Don vi pixel/giay phu thuoc do phan giai
+# video va khoang cach camera-mat dat - PHAI calibrate lai theo video that.
+dispersal_speed_threshold: 150.0
+
+# Cua so truot (giay) dung de tinh rate-of-change/trend cho ca 2 heuristic tren.
+window_seconds: 3.0
+
+# --- Input (output tu track_video.py va infer_video.py) ---
+density_timeseries: data/inference_output/density_timeseries.csv
+trajectory_input: data/inference_output/trajectories.csv
+
+# --- Output ---
+event_log_output: data/inference_output/anomaly_events.csv

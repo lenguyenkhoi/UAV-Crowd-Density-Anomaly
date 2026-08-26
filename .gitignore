@@ -3,6 +3,8 @@ data/raw/**
 !data/raw/**/.gitkeep
 data/processed/**
 !data/processed/**/.gitkeep
+data/sample_videos/**
+!data/sample_videos/**/.gitkeep
 
 # Experiment outputs / checkpoints
 experiments/**
